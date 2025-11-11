@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Porsche - Driven by Dreams</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .presentation-container {
+            height: 100vh;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+        }
+
+        .slide {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 40px;
+            scroll-snap-align: start;
+            position: relative;
+        }
+
+        .slide-content {
+            max-width: 1200px;
+            width: 100%;
+            z-index: 2;
+        }
+
+        /* Title Slide */
+        .title-slide {
+            background: linear-gradient(135deg, #1a1a1a 0%, #000 100%);
+        }
+
+        .title-slide h1 {
+            font-size: 6rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #fff, #c4c4c4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease;
+        }
+
+        .title-slide .subtitle {
+            font-size: 2rem;
+            color: #888;
+            margin-bottom: 40px;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        .porsche-logo {
+            font-size: 1.5rem;
+            letter-spacing: 8px;
+            color: #d5001c;
+            font-weight: 700;
+            animation: fadeInUp 1.4s ease;
+        }
+
+        /* History Slide */
+        .history-slide {
+            background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+        }
+
+        .history-slide .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .history-slide h2 {
+            font-size: 4rem;
+            margin-bottom: 30px;
+            color: #d5001c;
+        }
+
+        .timeline-item {
+            padding: 20px 0;
+            border-left: 3px solid #d5001c;
+            padding-left: 20px;
+            margin: 10px 0;
+        }
+
+        .timeline-item .year {
+            font-size: 1.5rem;
+            color: #d5001c;
+            font-weight: 700;
+        }
+
+        .timeline-item .event {
+            font-size: 1.1rem;
+            color: #ccc;
+            margin-top: 10px;
+        }
+
+        /* Image Slide */
+        .image-slide {
+            background: linear-gradient(135deg, #1a1a1a 0%, #000 100%);
+        }
+
+        .image-slide img {
+            max-width: 90%;
+            max-height: 70vh;
+            border-radius: 10px;
+            box-shadow: 0 20px 60px rgba(213, 0, 28, 0.3);
+            animation: zoomIn 1s ease;
+        }
+
+        .image-slide h2 {
+            font-size: 3rem;
+            margin-bottom: 30px;
+            color: #d5001c;
+        }
+
+        /* Models Slide */
+        .models-slide {
+            background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+        }
+
+        .models-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .model-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(213, 0, 28, 0.3);
+            border-radius: 10px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .model-card:hover {
+            transform: translateY(-10px);
+            border-color: #d5001c;
+            box-shadow: 0 10px 30px rgba(213, 0, 28, 0.5);
+        }
+
+        .model-card h3 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: #d5001c;
+        }
+
+        .model-card .specs {
+            color: #aaa;
+            line-height: 1.8;
+        }
+
+        /* Innovation Slide */
+        .innovation-slide {
+            background: linear-gradient(135deg, #1a1a1a 0%, #000 100%);
+        }
+
+        .innovation-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .innovation-item {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .innovation-item:hover {
+            background: rgba(213, 0, 28, 0.1);
+        }
+
+        .innovation-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .innovation-item h3 {
+            font-size: 1.5rem;
+            color: #d5001c;
+            margin-bottom: 15px;
+        }
+
+        .innovation-item p {
+            color: #aaa;
+            line-height: 1.6;
+        }
+
+        /* Closing Slide */
+        .closing-slide {
+            background: linear-gradient(135deg, #d5001c 0%, #8b0013 100%);
+        }
+
+        .closing-slide h2 {
+            font-size: 5rem;
+            margin-bottom: 30px;
+        }
+
+        .closing-slide p {
+            font-size: 1.8rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Navigation */
+        .nav-dots {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1000;
+        }
+
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            margin: 15px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-dot.active {
+            background: #d5001c;
+            transform: scale(1.3);
+        }
+
+        .nav-dot:hover {
+            background: rgba(213, 0, 28, 0.7);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        h2 {
+            font-size: 4rem;
+            margin-bottom: 30px;
+        }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #ccc;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .title-slide h1 {
+                font-size: 3rem;
+            }
+
+            .title-slide .subtitle {
+                font-size: 1.2rem;
+            }
+
+            h2 {
+                font-size: 2.5rem;
+            }
+
+            .history-slide .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .innovation-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-dots {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container" id="presentation">
+        <!-- Slide 1: Title -->
+        <section class="slide title-slide">
+            <div class="slide-content">
+                <div class="porsche-logo">PORSCHE</div>
+                <h1>Driven by Dreams</h1>
+                <p class="subtitle">Excellence Through Engineering</p>
+            </div>
+        </section>
+
+        <!-- Slide 2: History -->
+        <section class="slide history-slide">
+            <div class="slide-content">
+                <h2>Our Legacy</h2>
+                <div class="content-grid">
+                    <div>
+                        <p style="font-size: 1.3rem; margin-bottom: 30px;">
+                            Since 1931, Porsche has been synonymous with automotive excellence,
+                            innovation, and the pursuit of perfection.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="timeline-item">
+                            <div class="year">1931</div>
+                            <div class="event">Ferdinand Porsche founded the company</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="year">1948</div>
+                            <div class="event">First Porsche 356 "No. 1" Roadster</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="year">1963</div>
+                            <div class="event">Iconic 911 debuts at Frankfurt Motor Show</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="year">2023</div>
+                            <div class="event">Leading the electric revolution with Taycan</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 3: Image Showcase -->
+        <section class="slide image-slide">
+            <div class="slide-content" style="text-align: center;">
+                <h2>Engineering Art</h2>
+                <img src="uploads/images.jfif" alt="Porsche Excellence">
+            </div>
+        </section>
+
+        <!-- Slide 4: Model Lineup -->
+        <section class="slide models-slide">
+            <div class="slide-content">
+                <h2>Model Lineup</h2>
+                <div class="models-grid">
+                    <div class="model-card">
+                        <h3>911</h3>
+                        <div class="specs">
+                            <p>The icon. Timeless design meets cutting-edge performance.</p>
+                            <p style="margin-top: 15px;"><strong>0-60 mph:</strong> 3.0s</p>
+                            <p><strong>Top Speed:</strong> 191 mph</p>
+                        </div>
+                    </div>
+                    <div class="model-card">
+                        <h3>Taycan</h3>
+                        <div class="specs">
+                            <p>Pure electric. Pure Porsche. The future is now.</p>
+                            <p style="margin-top: 15px;"><strong>0-60 mph:</strong> 2.6s</p>
+                            <p><strong>Range:</strong> 227 miles</p>
+                        </div>
+                    </div>
+                    <div class="model-card">
+                        <h3>Cayenne</h3>
+                        <div class="specs">
+                            <p>Performance SUV. Versatility without compromise.</p>
+                            <p style="margin-top: 15px;"><strong>0-60 mph:</strong> 3.7s</p>
+                            <p><strong>Towing:</strong> 7,716 lbs</p>
+                        </div>
+                    </div>
+                    <div class="model-card">
+                        <h3>Macan</h3>
+                        <div class="specs">
+                            <p>Compact SUV. Agile, sporty, and practical.</p>
+                            <p style="margin-top: 15px;"><strong>0-60 mph:</strong> 4.3s</p>
+                            <p><strong>Power:</strong> Up to 434 hp</p>
+                        </div>
+                    </div>
+                    <div class="model-card">
+                        <h3>Panamera</h3>
+                        <div class="specs">
+                            <p>Grand tourer. Luxury meets performance.</p>
+                            <p style="margin-top: 15px;"><strong>0-60 mph:</strong> 3.1s</p>
+                            <p><strong>Top Speed:</strong> 196 mph</p>
+                        </div>
+                    </div>
+                    <div class="model-card">
+                        <h3>718</h3>
+                        <div class="specs">
+                            <p>Mid-engine roadster. Pure driving pleasure.</p>
+                            <p style="margin-top: 15px;"><strong>0-60 mph:</strong> 3.7s</p>
+                            <p><strong>Weight:</strong> 2,910 lbs</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 5: Innovation -->
+        <section class="slide innovation-slide">
+            <div class="slide-content">
+                <h2>Innovation & Technology</h2>
+                <div class="innovation-grid">
+                    <div class="innovation-item">
+                        <div class="innovation-icon">⚡</div>
+                        <h3>Electric Future</h3>
+                        <p>Leading the charge with Taycan and all-electric platforms for sustainable performance</p>
+                    </div>
+                    <div class="innovation-item">
+                        <div class="innovation-icon">🏎️</div>
+                        <h3>Racing Heritage</h3>
+                        <p>30,000+ race victories. Technology from the track to the road</p>
+                    </div>
+                    <div class="innovation-item">
+                        <div class="innovation-icon">🔧</div>
+                        <h3>Engineering Excellence</h3>
+                        <p>Precision German engineering in every component and detail</p>
+                    </div>
+                </div>
+                <p style="margin-top: 50px; text-align: center; font-size: 1.1rem;">
+                    Porsche combines tradition with innovation, creating vehicles that
+                    deliver unmatched driving experiences while pushing the boundaries
+                    of automotive technology.
+                </p>
+            </div>
+        </section>
+
+        <!-- Slide 6: Closing -->
+        <section class="slide closing-slide">
+            <div class="slide-content" style="text-align: center;">
+                <h2>There Is No Substitute</h2>
+                <p>Experience the legend. Drive a Porsche.</p>
+                <p style="margin-top: 30px; font-size: 1.3rem;">www.porsche.com</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Navigation Dots -->
+    <div class="nav-dots" id="navDots"></div>
+
+    <script>
+        // Navigation functionality
+        const slides = document.querySelectorAll('.slide');
+        const navDotsContainer = document.getElementById('navDots');
+        const presentation = document.getElementById('presentation');
+
+        // Create navigation dots
+        slides.forEach((slide, index) => {
+            const dot = document.createElement('div');
+            dot.classList.add('nav-dot');
+            if (index === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => {
+                slide.scrollIntoView({ behavior: 'smooth' });
+            });
+            navDotsContainer.appendChild(dot);
+        });
+
+        // Update active dot on scroll
+        const updateActiveDot = () => {
+            const scrollPosition = presentation.scrollTop;
+            const windowHeight = window.innerHeight;
+
+            slides.forEach((slide, index) => {
+                const slideTop = slide.offsetTop;
+                const slideBottom = slideTop + slide.offsetHeight;
+
+                if (scrollPosition >= slideTop - windowHeight / 2 &&
+                    scrollPosition < slideBottom - windowHeight / 2) {
+                    document.querySelectorAll('.nav-dot').forEach(dot => {
+                        dot.classList.remove('active');
+                    });
+                    navDotsContainer.children[index].classList.add('active');
+                }
+            });
+        };
+
+        presentation.addEventListener('scroll', updateActiveDot);
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            const currentSlide = document.querySelector('.nav-dot.active');
+            const currentIndex = Array.from(navDotsContainer.children).indexOf(currentSlide);
+
+            if (e.key === 'ArrowDown' && currentIndex < slides.length - 1) {
+                slides[currentIndex + 1].scrollIntoView({ behavior: 'smooth' });
+            } else if (e.key === 'ArrowUp' && currentIndex > 0) {
+                slides[currentIndex - 1].scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    </script>
+</body>
+</html>
